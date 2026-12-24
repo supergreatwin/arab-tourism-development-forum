@@ -9,14 +9,16 @@
   <link rel="alternate" hreflang="ar" href="subscription.html">
   <link rel="alternate" hreflang="en" href="subscription-en.html">
   <link rel="icon" type="image/png" href="assets/emblem.png">
-  <link rel="preload" href="assets/fonts/bouazzi-maghribi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mirza-700.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try { if (localStorage.getItem('forum-appearance') === 'dark') document.documentElement.classList.add('dark'); } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261224b">
-  <script src="main.js?v=20261224b" defer></script>
+  <link rel="preload" href="assets/identity/signature.svg" as="image">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <script src="main.js?v=20261224c" defer></script>
 </head>
 <body id="home" class="page-subscription">
+  <div class="arrival" aria-hidden="true"><div class="arrival-strip"></div></div>
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
   <header>
     <div class="bar">
@@ -29,24 +31,20 @@
         <a class="nav-forum" href="forum.html">عن الملتقى</a>
         <a class="nav-speakers" href="speakers.html">المتحدثون</a>
         <a class="nav-participation" href="participation.html">المشاركة</a>
-        <a class="nav-subscription" href="subscription.html" aria-current="page">الاشتراك</a>
-        <a class="nav-requirements" href="requirements.html">المتطلبات</a>
+        <a class="nav-sponsorship" href="sponsorship.html">الرعاية</a>
+        <a class="nav-sponsors" href="sponsors.html">الرعاة</a>
       </nav>
       <div class="controls">
         <a id="language" lang="en" hreflang="en" href="subscription-en.html"><span class="full">English</span><span class="short" aria-label="English">EN</span></a>
         <button id="theme" type="button" aria-label="الوضع الداكن" aria-pressed="false"><span class="icon mode" aria-hidden="true"></span></button>
         <button id="toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span class="icon menu" aria-hidden="true"></span></button>
       </div>
-      <nav id="menu" aria-label="كل الأقسام" hidden>
-        <a class="nav-home" href="index.html">الرئيسية<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-forum" href="forum.html">عن الملتقى<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-speakers" href="speakers.html">المتحدثون<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-participation" href="participation.html">المشاركة<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-subscription" href="subscription.html" aria-current="page">الاشتراك<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-requirements" href="requirements.html">المتطلبات<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum.html#programme">محاور الملتقى<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum.html#casablanca">الدار البيضاء<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="participation.html#contact">تواصل معنا<span class="icon diagonal" aria-hidden="true"></span></a>
+      <nav id="menu" aria-label="المزيد من الروابط" hidden>
+        <a class="nav-subscription" href="subscription.html" aria-current="page">رسوم الاشتراك<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-requirements" href="requirements.html">متطلبات المشاركة<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-programme" href="forum.html#programme">محاور الملتقى<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-casablanca" href="forum.html#casablanca">الدار البيضاء<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-contact" href="participation.html#contact">تواصل معنا<span class="icon diagonal" aria-hidden="true"></span></a>
         <div class="policies">
         <a href="legal.html">إشعار قانوني</a>
         <a href="cookies.html">ملفات الارتباط</a>

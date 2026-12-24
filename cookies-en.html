@@ -13,10 +13,12 @@
   <script>
     try { if (localStorage.getItem('forum-appearance') === 'dark') document.documentElement.classList.add('dark'); } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261224b">
-  <script src="main.js?v=20261224b" defer></script>
+  <link rel="preload" href="assets/identity/signature.svg" as="image">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <script src="main.js?v=20261224c" defer></script>
 </head>
 <body id="home" class="page-policy">
+  <div class="arrival" aria-hidden="true"><div class="arrival-strip"></div></div>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="bar">
@@ -29,24 +31,20 @@
         <a class="nav-forum" href="forum-en.html">About</a>
         <a class="nav-speakers" href="speakers-en.html">Speakers</a>
         <a class="nav-participation" href="participation-en.html">Participation</a>
-        <a class="nav-subscription" href="subscription-en.html">Subscription</a>
-        <a class="nav-requirements" href="requirements-en.html">Requirements</a>
+        <a class="nav-sponsorship" href="sponsorship-en.html">Sponsorship</a>
+        <a class="nav-sponsors" href="sponsors-en.html">Sponsors</a>
       </nav>
       <div class="controls">
         <a id="language" lang="ar" hreflang="ar" href="cookies.html"><span class="full">العربية</span><span class="short" aria-label="العربية">عربي</span></a>
         <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="icon mode" aria-hidden="true"></span></button>
         <button id="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="icon menu" aria-hidden="true"></span></button>
       </div>
-      <nav id="menu" aria-label="All sections" hidden>
-        <a class="nav-home" href="en.html">Home<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-forum" href="forum-en.html">About<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-speakers" href="speakers-en.html">Speakers<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-participation" href="participation-en.html">Participation<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-subscription" href="subscription-en.html">Subscription<span class="icon diagonal" aria-hidden="true"></span></a>
+      <nav id="menu" aria-label="More links" hidden>
+        <a class="nav-subscription" href="subscription-en.html">Subscription fees<span class="icon diagonal" aria-hidden="true"></span></a>
         <a class="nav-requirements" href="requirements-en.html">Requirements<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum-en.html#programme">Forum themes<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum-en.html#casablanca">Casablanca<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="participation-en.html#contact">Contact<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-programme" href="forum-en.html#programme">Forum themes<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-casablanca" href="forum-en.html#casablanca">Casablanca<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-contact" href="participation-en.html#contact">Contact<span class="icon diagonal" aria-hidden="true"></span></a>
         <div class="policies">
         <a href="legal-en.html">Legal</a>
         <a href="cookies-en.html" aria-current="page">Cookies</a>

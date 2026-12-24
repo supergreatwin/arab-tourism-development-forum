@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#F1F0EB">
   <meta name="description" content="Join the Arab Tourism Development Forum in Casablanca, Morocco, 22–25 March 2027. Meet the speakers and explore the themes, attendance fees and research deadlines.">
-  <title>Participation | Arab Tourism Development Forum | Casablanca 2027</title>
+  <title>Participation tracks | Arab Tourism Development Forum | Casablanca 2027</title>
   <link rel="alternate" hreflang="ar" href="participation.html">
   <link rel="alternate" hreflang="en" href="participation-en.html">
   <link rel="icon" type="image/png" href="assets/emblem.png">
@@ -13,10 +13,12 @@
   <script>
     try { if (localStorage.getItem('forum-appearance') === 'dark') document.documentElement.classList.add('dark'); } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261224b">
-  <script src="main.js?v=20261224b" defer></script>
+  <link rel="preload" href="assets/identity/signature.svg" as="image">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <script src="main.js?v=20261224c" defer></script>
 </head>
 <body id="home" class="page-participation">
+  <div class="arrival" aria-hidden="true"><div class="arrival-strip"></div></div>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="bar">
@@ -29,24 +31,20 @@
         <a class="nav-forum" href="forum-en.html">About</a>
         <a class="nav-speakers" href="speakers-en.html">Speakers</a>
         <a class="nav-participation" href="participation-en.html" aria-current="page">Participation</a>
-        <a class="nav-subscription" href="subscription-en.html">Subscription</a>
-        <a class="nav-requirements" href="requirements-en.html">Requirements</a>
+        <a class="nav-sponsorship" href="sponsorship-en.html">Sponsorship</a>
+        <a class="nav-sponsors" href="sponsors-en.html">Sponsors</a>
       </nav>
       <div class="controls">
         <a id="language" lang="ar" hreflang="ar" href="participation.html"><span class="full">العربية</span><span class="short" aria-label="العربية">عربي</span></a>
         <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="icon mode" aria-hidden="true"></span></button>
         <button id="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="icon menu" aria-hidden="true"></span></button>
       </div>
-      <nav id="menu" aria-label="All sections" hidden>
-        <a class="nav-home" href="en.html">Home<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-forum" href="forum-en.html">About<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-speakers" href="speakers-en.html">Speakers<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-participation" href="participation-en.html" aria-current="page">Participation<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a class="nav-subscription" href="subscription-en.html">Subscription<span class="icon diagonal" aria-hidden="true"></span></a>
+      <nav id="menu" aria-label="More links" hidden>
+        <a class="nav-subscription" href="subscription-en.html">Subscription fees<span class="icon diagonal" aria-hidden="true"></span></a>
         <a class="nav-requirements" href="requirements-en.html">Requirements<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum-en.html#programme">Forum themes<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="forum-en.html#casablanca">Casablanca<span class="icon diagonal" aria-hidden="true"></span></a>
-        <a href="participation-en.html#contact">Contact<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-programme" href="forum-en.html#programme">Forum themes<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-casablanca" href="forum-en.html#casablanca">Casablanca<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-contact" href="participation-en.html#contact">Contact<span class="icon diagonal" aria-hidden="true"></span></a>
         <div class="policies">
         <a href="legal-en.html">Legal</a>
         <a href="cookies-en.html">Cookies</a>
@@ -58,22 +56,32 @@
   <main id="main" class="shell content" tabindex="-1">
     <section id="participation" class="section " aria-labelledby="participation-title">
       <div class="heading"><p class="meta"><span>Casablanca, Kingdom of Morocco</span> <span class="dot" aria-hidden="true">·</span> <span>22–25 March 2027</span></p>
-        <h1 id="participation-title">Participation details</h1></div>
-      <div class="duo participation">
-        <article>
-          <h2>Attendance fee</h2>
-          <p class="price"><strong>USD 400</strong> per person</p>
-          <p>The fee covers forum materials, coffee breaks, lunch, an accredited attendance certificate, and field and sightseeing visits.</p>
-          <div class="contact"><strong>Attendance and registration enquiries</strong><a class="link email" href="mailto:wilibrahem@arado.org"><bdi dir="ltr">wilibrahem@arado.org</bdi><span class="icon diagonal" aria-hidden="true"></span></a></div>
-        </article>
-        <article>
-          <h2>Research papers</h2>
-          <p>The deadline for a one-page abstract, a biography of up to three lines and a photo was <time datetime="2026-12-15">15 December 2026</time>.</p>
-          <p>Full papers are due on <strong><time datetime="2027-01-01">1 January 2027</time></strong>. Authors of accepted papers receive a <strong>25% discount</strong> on the attendance fee.</p>
-          <div class="contact"><strong>Research enquiries</strong><a class="link email" href="mailto:rrazek@arado.org"><bdi dir="ltr">rrazek@arado.org</bdi><span class="icon diagonal" aria-hidden="true"></span></a></div>
-        </article>
+        <h1 id="participation-title">Participation tracks</h1></div>
+      <div class="track-layout">
+        <div class="track-list">
+          <details name="forum-track" id="attendance" open>
+            <summary><img src="assets/identity/moroccan-arch.svg" width="34" height="34" alt=""><span>Attend the forum</span><span class="icon expand" aria-hidden="true"></span></summary>
+            <div class="track-copy"><p>To attend the forum in Casablanca from 22 to 25 March 2027, email the secretariat for registration and payment instructions.</p><p><a class="inline" href="mailto:wilibrahem@arado.org?subject=Casablanca%20Tourism%20Forum%202027%20%E2%80%94%20Attendance%20registration%20request">Request registration by email</a></p></div>
+          </details>
+          <details name="forum-track" id="discussion">
+            <summary><img src="assets/identity/radiant-fan.svg" width="34" height="34" alt=""><span>Join a panel discussion</span><span class="icon expand" aria-hidden="true"></span></summary>
+            <div class="track-copy"><p>To enquire about joining a panel, tell the secretariat about your experience and the topic you would like to discuss. The organisers confirm participation.</p><p><a class="inline" href="mailto:wilibrahem@arado.org?subject=Casablanca%20Tourism%20Forum%202027%20%E2%80%94%20Panel%20enquiry">Email the secretariat</a></p></div>
+          </details>
+          <details name="forum-track" id="research">
+            <summary><img src="assets/identity/architectural-steps.svg" width="34" height="34" alt=""><span>Research or working paper</span><span class="icon expand" aria-hidden="true"></span></summary>
+            <div class="track-copy"><p>Identify the forum theme your paper addresses, the question you investigated and your findings. Check the submission dates and formatting requirements before contacting the research coordinator.</p><p><a class="inline" href="mailto:rrazek@arado.org?subject=Casablanca%20Tourism%20Forum%202027%20%E2%80%94%20Research%20or%20working%20paper">Email the research coordinator</a></p></div>
+          </details>
+          <details name="forum-track" id="case-study">
+            <summary><img src="assets/identity/courtyard.svg" width="34" height="34" alt=""><span>Case study</span><span class="icon expand" aria-hidden="true"></span></summary>
+            <div class="track-copy"><p>Describe a challenge faced by a destination or organisation, the decisions it made and the impact on visitors or residents. Contact the research coordinator about presenting your case study.</p><p><a class="inline" href="mailto:rrazek@arado.org?subject=Casablanca%20Tourism%20Forum%202027%20%E2%80%94%20Case%20study">Email the research coordinator</a></p></div>
+          </details>
+          <details name="forum-track" id="practice">
+            <summary><img src="assets/identity/palm-frond.svg" width="34" height="34" alt=""><span>Share a successful initiative</span><span class="icon expand" aria-hidden="true"></span></summary>
+            <div class="track-copy"><p>Share a practical example of tourism development. Explain how the initiative worked, what it achieved and what another destination could learn from it.</p><p><a class="inline" href="mailto:rrazek@arado.org?subject=Casablanca%20Tourism%20Forum%202027%20%E2%80%94%20Successful%20initiative">Email the research coordinator</a></p></div>
+          </details>
+        </div>
+        <aside class="track-info" aria-label="Fees and dates"><h2>Attendance fee</h2><p class="price"><strong>USD 400</strong> per person</p><p>The fee includes forum materials, coffee breaks, lunch, an accredited attendance certificate and field and sightseeing visits.</p><p><a class="inline" href="subscription-en.html">Fees and registration</a></p><h2>Research deadlines</h2><p>The abstract deadline was <time datetime="2026-12-15">15 December 2026</time>. Full papers are due on <time datetime="2027-01-01">1 January 2027</time>.</p><p>Inclusion in the forum materials requires scientific committee approval and the author’s attendance. Authors of accepted papers receive a 25% discount.</p><p><a class="inline" href="requirements-en.html">Submission requirements</a></p></aside>
       </div>
-      <div class="related"><a class="button primary" href="subscription-en.html">Subscription fees</a><a class="button secondary" href="requirements-en.html">Participation requirements</a></div>
     </section>
   </main>
   <div class="band" aria-hidden="true"></div>
