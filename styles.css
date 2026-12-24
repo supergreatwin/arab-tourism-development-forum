@@ -374,3 +374,38 @@ html[lang] .fees .price strong {font-size:clamp(32px,3.4vw,54px);line-height:1.4
 .rules {margin-top:42px}
 .rules summary {grid-template-columns:1fr auto}
 .rules details p {padding-inline-start:0}
+
+/* Legal and privacy links follow the gallery, outside its first screen. */
+.page-home .gallery { min-height:calc(100svh - var(--bar)) }
+.policies { display:flex; align-items:center; justify-content:center; gap:0 clamp(16px,3vw,46px); flex-wrap:wrap; font:500 16px/1.55 var(--ui); padding-block:9px }
+footer .policies { max-width:1220px }
+.foot + .policies, #menu .policies { border-top:1px solid var(--line) }
+.policies a, #menu .policies a { min-height:44px; display:inline-flex; align-items:center; font-size:inherit; font-weight:inherit; border:0 }
+#menu .policies { gap:0 18px; padding-block:4px 0; margin-top:4px; font-size:15px }
+html[lang=en] .policies { font-size:14px }
+.policies a:hover, .policies a[aria-current] { text-decoration:underline var(--gold) 2px; text-underline-offset:5px }
+.policy-body { max-width:1120px }
+.policy-heading { margin-bottom:clamp(30px,4vw,64px) }
+.policy-heading h1 { color:var(--accent); font-size:clamp(47px,6.25vw,88px) }
+.policy-heading p { font-size:16px; margin-top:10px }
+html[lang=en] .policy-heading p { font-size:14px }
+.policy-body section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:0 clamp(28px,5vw,90px); align-items:start; border-block-start:1px solid var(--line); padding-block:clamp(26px,3vw,42px) }
+.policy-body section:last-child { padding-bottom:0 }
+.policy-body h2 { font-size:clamp(30px,2.8vw,42px); line-height:1.32 }
+html[lang=en] .policy-body h2 { font-size:clamp(25px,2.35vw,36px) }
+.policy-body section p { grid-column:2; font:400 clamp(21px,1.65vw,26px)/1.75 var(--text); overflow-wrap:anywhere }
+html[lang=en] .policy-body section p { font-size:clamp(16px,1.2vw,19px) }
+.policy-body .address { font:500 1rem/1.5 Inter,sans-serif }
+.policy-body code { font-size:1rem }
+.policy-body .button { grid-column:2; justify-self:start; margin-top:19px }
+.policy-body .inline { text-decoration-thickness:1.5px }
+.policy-body .inline:hover { text-decoration-color:currentColor }
+#appearance-status:not(:empty) { margin-top:12px; font:500 16px/1.7 var(--ui) }
+@media(max-width:860px) {
+ .policy-body section { display:block }
+ .policy-body h2 { margin-bottom:10px }
+}
+@media(max-width:420px) {
+ .policies, #menu .policies { column-gap:13px; font-size:14px }
+ #menu { padding-inline:14px }
+}

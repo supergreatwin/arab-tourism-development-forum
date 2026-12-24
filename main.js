@@ -4,8 +4,10 @@ const toggle = document.querySelector('#toggle');
 const theme = document.querySelector('#theme');
 const language = document.querySelector('#language');
 const target = language.getAttribute('href');
+const appearanceStatus = document.getElementById('appearance-status');
 
 function applyTheme(dark) {
+  if (appearanceStatus) appearanceStatus.textContent = '';
   root.classList.toggle('dark', dark);
   theme.setAttribute('aria-pressed', String(dark));
   document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#F1F0EB';
@@ -16,6 +18,26 @@ theme.addEventListener('click', () => {
   applyTheme(dark);
   try { localStorage.setItem('forum-appearance', dark ? 'dark' : 'light'); } catch { /* Optional preference */ }
 });
+
+const clearAppearance = document.getElementById('clear-appearance');
+if (clearAppearance && appearanceStatus) {
+  const ar = root.lang === 'ar';
+  clearAppearance.hidden = false;
+  clearAppearance.addEventListener('click', () => {
+    try {
+      localStorage.removeItem('forum-appearance');
+      applyTheme(false);
+      appearanceStatus.textContent = ar
+        ? 'لا يوجد الآن تفضيل محفوظ. المظهر الفاتح مفعّل.'
+        : 'No appearance preference is saved. Light mode is active.';
+    } catch {
+      applyTheme(false);
+      appearanceStatus.textContent = ar
+        ? 'تعذّر الوصول إلى التخزين المحلي. يمكنك مسح بيانات الموقع من إعدادات المتصفّح.'
+        : 'Browser storage is unavailable. You can clear site data in your browser settings.';
+    }
+  });
+}
 
 function setMenu(open, focusToggle = false) {
   menu.hidden = !open;
