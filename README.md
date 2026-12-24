@@ -1,20 +1,19 @@
-# الملتقى العربي الرابع للتنمية السياحية — Casablanca
+# الملتقى العربي للتنمية السياحية
 
-Independent Arabic-first responsive website prototype.
+Casablanca, Morocco · 22–25 March 2027
 
-## Official palette
-- Institutional Green #006B35
-- Forest Green #004D2B
-- Emerald Green #208B46
-- Chalk White #F1F0EB
-- Warm Ochre #DCA33D
-- Terracotta #C96D3D
-- Atlantic Blue #328DAF
+[العربية](https://supergreatwin.github.io/arab-tourism-development-forum/) · [English](https://supergreatwin.github.io/arab-tourism-development-forum/en.html)
 
-Typography: Amiri and Noto Sans Arabic. Identity motifs: arches, zellige, ocean waves, palms and courtyards.
+This bilingual static website covers the forum, speakers, participation, subscription fees and research requirements. The secretariat handles registration and payment enquiries directly.
 
-## Run
-Open index.html or use any static web host. No build command needed. Cloudflare Pages output directory: repository root.
+## Local preview
 
-## Status
-Private draft. Registration, official agenda, institutional logo assets, speaker details, contact details, analytics and CMS are not connected. Confirm all event details before publication.
+Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the Arabic homepage](http://127.0.0.1:4173/) or [the English homepage](http://127.0.0.1:4173/en.html). No build step is required.
+
+## Design and credits
+
+The [signature tile](assets/identity/signature.svg) repeats over the active theme. The background switches from chalk white to pure black while the ten motifs retain their colours. Reduced motion disables the transition.
+
+Bouazzi Maghribi, Reem Kufi and Noto Naskh Arabic support Arabic text. English uses Source Serif 4 and Inter. Font and icon licences are in [assets/licenses](assets/licenses).
+
+Portrait sources are [AASTMT](https://aast.edu/cv.php?ser=34100) and [UWE Bristol](https://people.uwe.ac.uk/Person/AmirGohar). The wide mosque view is an AI-assisted illustration based on the Casablanca design reference.
