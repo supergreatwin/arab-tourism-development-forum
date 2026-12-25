@@ -131,3 +131,9 @@ Next, check the effective grants, identity settings, consent model and backups. 
 ## C02 verification follow-up
 
 The hosted release check passed for 20 pages, 53 resources, 646 internal references, 20 clean URL redirects, six sponsor redirects, six bilingual 404 checks and the preview headers.
+
+## D01b and D02b — Database migrations and local access tests
+
+P0 · Tested locally · Depends on D01a and D02a at `0bb600e`. Both designated dashboards showed zero application tables, zero users and no prior CASA schemas during preflight. Visitor signups and email confirmation were enabled with anonymous access and manual linking off. No hosted backup was recorded.
+
+Added the independent builds in `database/`, the operator guide, pinned PostgreSQL test harness and role simulations. Three local suites passed for member isolation, MFA administrators, session rejection, payment verification, duplicate decisions, activation, sponsor versus attendee resources, suspensions, revocations, dispute and refund denial, visitor enquiries, explicit consent, withdrawal, referral, repeated migration rejection and atomic rollback. No approved prices, payment provider, staff permissions or retention values are seeded. Keep the website independent of the projects. Next, run and verify the migrations in their designated projects and record live grant checks. Auth transport, backups, organiser approvals, privacy review, staff enrolment and external services remain pending.
