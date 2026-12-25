@@ -111,3 +111,15 @@ P0 · In progress · Supersedes the earlier Gmail plan. The organiser requested 
 1. Use Safari for all sign-ins with the organiser-designated institutional address. Check existing sessions and confirm the account before changes. Keep the address private and leave the public secretariat contacts unchanged. Verify recovery access and two-step protection with the organiser.
 2. In the dedicated Cloudflare account, check the Pages project list, confirm the free plan, claim the requested name if available and publish only the checked static MVP. Follow the README verification steps and record the assigned URL, release commit and results in C02. Do not publish the full repository.
 3. Resume the two separate Supabase projects and the original backlog after ownership and data approvals. Keep participant intake, commercial activation and dashboards disabled until their acceptance tests pass. No approved payment method, pricing rules for transactions, sponsor terms or refund policy are recorded.
+
+## C02 — Hosted MVP
+
+P0 · Deployed · Depends on C01b, O01b (`33cbf52`). Signed in through Safari with the designated account. The Cloudflare dashboard showed Free ($0 current plan) and no previous projects. Direct Upload accepted all 76 files of the verified release from `63f6562`. The [Arabic homepage](https://casaforum2027.pages.dev/) and [English homepage](https://casaforum2027.pages.dev/en) opened successfully in Safari. No domain purchase, upgrade, GitHub Pages change or automated deployment was made.
+
+The hosted browser suite was split by width after the first session closed. All three runs passed at 390, 768 and 1440 px, with 12 bilingual sponsorship journeys across both themes and 12 participation and cookie checks. The homepage serves the restrictive CSP and noindex headers. Hosted requests for /_headers, /_redirects and /admin returned 404. The earlier reserved-path emulator error did not reproduce on the live host. This is a public, unindexed information MVP. The full event platform remains pending. Updates require a new verified Pages upload.
+
+## D01a — Paid project access settings
+
+P0 · Verified in the dashboard · The organiser designated the existing Casa project for verified attendees and sponsors. Safari showed one healthy Free organisation project in Ireland with no public tables or views, no recorded migrations and no recorded backups. In Authentication → Sign In / Providers, disabled new user signups and confirmed the save after reloading. Email confirmation remains enabled. Anonymous sign-in and manual linking remain disabled. No invitation or end-to-end authentication was attempted. These controls alone do not verify payments or grant portal access.
+
+Next, create a separate free public visitor project under the same approved sign-in, validate isolation and restrict API grants. Introduce and verify separate migrations and backup procedures before any participant data. Keep the live site disconnected until privacy, identity, recovery, payment and integration tests are complete.
