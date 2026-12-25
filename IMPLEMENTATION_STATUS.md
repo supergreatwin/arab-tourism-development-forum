@@ -38,7 +38,7 @@ Dark-mode paper is black (#000000), not an additional brand accent. Arabic headi
 | P01 | P0 | Registration, payment verification and lead conversion | A01, approved policy/provider | Blocked on commercial decisions. Server-verified payment, idempotency, audited approvals, no active paid accounts before verification. |
 | U01 | P1 | Branded attendee, sponsor, public and administrator dashboards | A01,P01 | Not started. Test all permitted and denied user journeys, accessible RTL/LTR mobile/desktop. |
 | I01 | P1 | Newsletter/forms/transactional email/analytics/search | O01,D02, approved domain and consent | Not started. Verify delivery, deduplication, withdrawal, unsubscribe, private route indexing, and absence of participant data in analytics. |
-| N01 | P1 | Consolidate sponsorship navigation | F01 | Not started. Single canonical section per language, preserve contact and sponsor copy, compatibility links, test both menus and old URLs. Safe independent task while ownership is pending. |
+| N01 | P1 | Consolidate sponsorship navigation | F01 | Tested (source checks). Canonical bilingual section and compatibility redirects implemented on foundation branch. Runtime/visual QA pending. |
 | Q01 | P0 | QA, privacy and security review | D01,D02,A01,P01,U01,I01,N01 | Not started. Verify provider policies and runtime controls; authorise lawful data handling before launch. |
 | R01 | P0 | Production deployment and handover | Q01, approval | Not started. Deploy only after verified release gate, smoke tests, rollback and operational documentation. |
 
@@ -46,4 +46,16 @@ Dark-mode paper is black (#000000), not an additional brand accent. Arabic headi
 Confirm/recover the dedicated organisational Google identity (preferred address subject to availability), authorised account administrators, official domain and hosting ownership, project/region and approved data handling, payment method, pricing and refund policy, sponsor benefits, and formal policy for revocation/refunds. Keep administration separate from personal projects, require individual permissions and two-factor authentication, and use a password manager. No sensitive values belong in this repository.
 
 ## Next action
-Create or recover the dedicated forum Google account with organiser-controlled recovery and any required human verification; do not create service accounts under an unrelated identity. If blocked, complete N01 independently on the non-production branch, validate, and record the checkpoint. No production deployment, payment processing or personal data collection has been authorised through this checkpoint.
+Create or recover the dedicated forum Google account with organiser-controlled recovery and any required human verification; do not create service accounts under an unrelated identity. N01 source changes are already committed on this non-production branch; perform browser QA before considering release. No production deployment, payment processing or personal data collection has been performed.
+
+## N01 — Sponsorship consolidation checkpoint
+Priority P1 · Depends on F01 · Status: Tested (source-level), not runtime-verified or deployed.
+
+- Retained `sponsorship.html` and `sponsorship-en.html` as the canonical bilingual pages, with a single sponsorship navigation link in each of the 20 regular pages.
+- Merged confirmed-sponsor status content into matching `#sponsors` sections; preserved both original graphics, the original secretariat sponsorship contact and all substantive copy. Consolidated repetitive cross-links and enquiries. No sponsor names, packages or pricing were invented.
+- Retained `sponsors.html` and `sponsors-en.html` as lightweight same-language legacy redirect pages with explicit fallback links and canonical metadata. Redirect method is static meta refresh, because the current site has no server redirect configuration. Convert to HTTP redirects if hosting migrates.
+- Shared JavaScript now moves only the single sponsorship link into the small-screen menu; CSS references the single link. Updated asset cache versions. Other navigation, fonts, palette, assets and legal content remain unchanged.
+- Files: 22 HTML files, `main.js`, `styles.css`, `tests/check_sponsorship.py`, this status file. Commit for F01: `a92b859589b0c636325006d25b50688a9087ab43`. N01 is recorded in the commit containing this checkpoint.
+- Source regression test: `python3 tests/check_sponsorship.py` passed against all 22 HTML files and the complete copied local asset tree; canonical links, legacy destinations, sponsor content, unique IDs, and local file/fragment targets validated. `node --check main.js` passed.
+- Browser QA was attempted but the local Chromium executable was unavailable. Desktop/mobile menu interaction, language switching, visual layout, dark mode and actual redirect execution still need runtime checks. Do not merge or release until verified.
+- Exact next actions: complete organisational identity verification (O01), or use a functional browser to test N01 at 390px, 768px and 1440px in both languages, both appearances, all menus and legacy URLs. Then record the evidence and review the branch before production.

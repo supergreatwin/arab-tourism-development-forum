@@ -62,7 +62,7 @@ if (clearAppearance && appearanceStatus) {
 
 const header = document.querySelector('header');
 const primaryNav = header.querySelector('.nav');
-const sponsorLinks = [...primaryNav.querySelectorAll('.nav-sponsorship, .nav-sponsors')];
+const sponsorLinks = [...primaryNav.querySelectorAll('.nav-sponsorship')];
 const compactHeader = matchMedia('(max-width: 600px)');
 function arrangeLinks() {
   setMenu(false);
