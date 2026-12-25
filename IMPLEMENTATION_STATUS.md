@@ -84,7 +84,7 @@ P0 · Verified locally at `63f6562` · Depends on N01b (`681fa93`). C02 hosting 
 
 | Item | Evidence and remaining work |
 | --- | --- |
-| Google · O01 · Blocked | Free forum account requested. Address availability, personal verification, recovery, two-step protection and authorised custodians pending. No passwords or codes in chat, Git or logs. |
+| Google · O01 · Blocked | The organiser selected an existing institutional email for all CASA sign-ins. Separate Gmail signup discontinued. Recovery, two-step protection and organisational continuity pending. No passwords or codes in chat, Git or logs. |
 | GitHub · F01 · Verified | Independent public repository under supergreatwin. Main powers the existing site. The connection reports admin rights. Organisational ownership and team invitations remain pending. |
 | Cloudflare · C02 · Blocked | Dedicated sign-in and project inventory pending. Verify account, billing tier, exact hostname, permissions, rollback and live headers before treating the preview as operational. |
 | Supabase A and B · D01/D02 · Blocked | No clearly named forum project found in available general project listings. No provisioned or altered databases. Confirm separate ownership scopes, region, cost and data decisions before provisioning. Disable self-registration on A and use verified payments plus approval before inviting. B must have its own authentication and permissions. |
@@ -102,8 +102,12 @@ The static build uses local storage for appearance and email links for correspon
 
 P0 · Verified locally · Depends on C01 at `63f656211862b3703ec6bfa9cc73c1d7e60583e3`. The 76 entries in `CASA-Cloudflare-Pages.zip` passed integrity and byte comparisons against the tested build. The archive contains the published files at its root. SHA-256 is `2245ab5b9073d7ac99aa2fef03fdf92a730e397d6d74f261bd936dbc857e566b`. Public GitHub main remains unchanged. No hosted URL has been verified.
 
+### O01b — Revised sign-in instructions
+
+P0 · In progress · Supersedes the earlier Gmail plan. The organiser requested the same existing institutional address across services and Safari for every sign-in. Do not finish the separate Gmail registration. No new Google account was confirmed. Check whether access depends on continued institutional affiliation and establish a recovery and succession plan. The C01b upload archive still matches the recorded digest. Cloudflare ownership and the requested hostname remain unconfirmed.
+
 ### Next implementation steps
 
-1. Complete the free Google account with the organiser handling mandatory identity, recovery and verification fields directly. Confirm the final address and two-step protection. Check for existing CASA services before signup.
+1. Use Safari for all sign-ins with the organiser-designated institutional address. Check existing sessions and confirm the account before changes. Keep the address private and leave the public secretariat contacts unchanged. Verify recovery access and two-step protection with the organiser.
 2. In the dedicated Cloudflare account, check the Pages project list, confirm the free plan, claim the requested name if available and publish only the checked static MVP. Follow the README verification steps and record the assigned URL, release commit and results in C02. Do not publish the full repository.
 3. Resume the two separate Supabase projects and the original backlog after ownership and data approvals. Keep participant intake, commercial activation and dashboards disabled until their acceptance tests pass. No approved payment method, pricing rules for transactions, sponsor terms or refund policy are recorded.
