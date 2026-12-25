@@ -71,3 +71,35 @@ P1 · Verified locally · Depends on N01 (`5a47b52`) and F01. Resumed from `8e03
 ## C01 — Cloudflare Pages MVP acceptance criteria
 
 P0 · In progress · Depends on N01b for the local build and O01 for hosting. Preserve site and assets, serve only public files, adapt both privacy notices, redirect legacy sponsor URLs over HTTP, protect preview indexing, send restrictive headers, handle missing routes with a real 404, and repeat browser and HTTP tests in the local Pages runtime. Next, build and validate on loopback. Do not alter main, connect unrelated accounts or enable unapproved data collection.
+
+## C01 — Cloudflare Pages MVP build and QA
+
+P0 · Verified locally · Depends on N01b (`681fa93`). C02 hosting is **Blocked** on O01. The organiser clarified that a new free Google identity should be started. This supersedes the earlier note about an existing email. The selected Pages project name is `casaforum2027`, subject to assignment. No custom domain, spending, account transfer or provider subscription is approved.
+
+- Added `cloudflare/build.py`, `assets.txt`, `404.html`, `_headers`, `_redirects`, `tests/check_pages.py`, build exclusions and README handover instructions. The GitHub Pages source remains intact. The Cloudflare preview uses the same 50 assets, local fonts, bilingual page structure and email-based enquiries. Only the declared public build is packaged. No forms, authentication, analytics, payment service, user database or remote script is active.
+- Passed source regression and JavaScript syntax checks, then built the allowlisted output. Wrangler 4.169.1 on loopback parsed six redirect rules and the headers. HTTP tests passed for 20 content pages, 53 resources, 646 local references, 20 extension redirects, six old sponsor routes, six missing or excluded paths, canonical URLs and preview security headers. A direct local request to Wrangler's reserved configuration path `/_headers` returned a runtime 502. The path is not linked or used by the site. The header rules applied correctly to all tested public resources. Check hosted behaviour separately.
+- Chrome repeated 12 sponsorship journeys and 48 supporting page checks in the Pages emulator with no errors. Also reviewed the Arabic desktop and English mobile homepages. No production publication, assigned hostname or hosted test is recorded. GitHub main remains at `654905f`.
+
+### Ownership and service inventory
+
+| Item | Evidence and remaining work |
+| --- | --- |
+| Google · O01 · Blocked | Free forum account requested. Address availability, personal verification, recovery, two-step protection and authorised custodians pending. No passwords or codes in chat, Git or logs. |
+| GitHub · F01 · Verified | Independent public repository under supergreatwin. Main powers the existing site. The connection reports admin rights. Organisational ownership and team invitations remain pending. |
+| Cloudflare · C02 · Blocked | Dedicated sign-in and project inventory pending. Verify account, billing tier, exact hostname, permissions, rollback and live headers before treating the preview as operational. |
+| Supabase A and B · D01/D02 · Blocked | No clearly named forum project found in available general project listings. No provisioned or altered databases. Confirm separate ownership scopes, region, cost and data decisions before provisioning. Disable self-registration on A and use verified payments plus approval before inviting. B must have its own authentication and permissions. |
+| Beehiiv, Tally, Resend · I01 · Blocked | No confirmed CASA publication, workspace or sender domain in reviewed listings. Verify with the organiser. No forms, deliveries, DNS changes or subscriptions started. |
+| Analytics and Search Console · I01 · Not started | Keep analytics off. Verify the final host and consent design before enabling tracking. |
+| Facebook, Instagram, LinkedIn, TikTok, YouTube and X · O01 · Not started | Verify existing pages, rights, public name and administrators. No handles or accounts claimed. |
+
+Record individual administrators, second-factor custody, subscriptions, renewal dates and recovery procedures in a private organisational register once available. Review access after staff changes and before each release. No paid action was taken. A custom domain, extra mailboxes, paid project capacity and higher sending volumes could create future costs. Confirm each price and obtain approval first.
+
+### Privacy and operational dependencies
+
+The static build uses local storage for appearance and email links for correspondence. Cloudflare can process request metadata as described in its [privacy notice](https://www.cloudflare.com/privacypolicy/) and [cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). Review the hosting and mailbox arrangements with the responsible organiser. Identify the controller, legal entity, processing locations, recipients, purposes, required fields, retention periods and rights contact. Assess the application of Moroccan Law 09-08 and the [CNDP website requirements](https://www.cndp.ma/conformite-des-sites-web/), [notification procedures](https://www.cndp.ma/procedures-de-notification-process/) and [international transfers](https://www.cndp.ma/transfert-de-donnees-a-letranger/) before collecting participant records. Evaluate any further obligations based on territories served, participant locations and providers. Document required declarations or authorisations, separate marketing consent and deletion procedures. Legal clearance remains unverified.
+
+### Next implementation steps
+
+1. Complete the free Google account with the organiser handling mandatory identity, recovery and verification fields directly. Confirm the final address and two-step protection. Check for existing CASA services before signup.
+2. In the dedicated Cloudflare account, check the Pages project list, confirm the free plan, claim the requested name if available and publish only the checked static MVP. Follow the README verification steps and record the assigned URL, release commit and results in C02. Do not publish the full repository.
+3. Resume the two separate Supabase projects and the original backlog after ownership and data approvals. Keep participant intake, commercial activation and dashboards disabled until their acceptance tests pass. No approved payment method, pricing rules for transactions, sponsor terms or refund policy are recorded.

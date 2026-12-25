@@ -1,0 +1,14 @@
+/dist/
+/.pages-build-*/
+/.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+.DS_Store
+__pycache__/
+node_modules/
+.playwright-cli/
+output/playwright/
