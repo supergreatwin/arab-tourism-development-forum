@@ -68,13 +68,13 @@ P1 · Verified locally · Depends on N01 (`5a47b52`) and F01. Resumed from `8e03
 - Passed `python3 tests/check_sponsorship.py` (22 documents) and `node --check main.js`. Chrome passed 12 sponsorship journeys at 390, 768 and 1440 CSS pixels in Arabic and English, light and dark. Covered single link, menu focus and Escape, sponsor contact, both legacy redirects and changing language at the sponsors section. Also passed 48 supporting page checks including horizontal overflow, track selection across languages and theme reset. No page errors or off-site requests during the run. Visually inspected Arabic mobile and English desktop sponsorship. This scope excludes sending mail and formal accessibility certification.
 - Organiser confirms an existing email. Do not register a duplicate. No purchase authorised. O01 still requires confirmation of the dedicated account and secure access.
 
-## C01 — Cloudflare Pages MVP acceptance criteria
+## Original C01 acceptance criteria
 
-P0 · In progress · Depends on N01b for the local build and O01 for hosting. Preserve site and assets, serve only public files, adapt both privacy notices, redirect legacy sponsor URLs over HTTP, protect preview indexing, send restrictive headers, handle missing routes with a real 404, and repeat browser and HTTP tests in the local Pages runtime. Next, build and validate on loopback. Do not alter main, connect unrelated accounts or enable unapproved data collection.
+P0 · Verified locally in C01 · Depends on N01b for the local build and O01 for hosting. Preserve site and assets, serve only public files, adapt both privacy notices, redirect legacy sponsor URLs over HTTP, protect preview indexing, send restrictive headers, handle missing routes with a real 404, and repeat browser and HTTP tests in the local Pages runtime. Next, build and validate on loopback. Do not alter main, connect unrelated accounts or enable unapproved data collection.
 
 ## C01 — Cloudflare Pages MVP build and QA
 
-P0 · Verified locally · Depends on N01b (`681fa93`). C02 hosting is **Blocked** on O01. The organiser clarified that a new free Google identity should be started. This supersedes the earlier note about an existing email. The selected Pages project name is `casaforum2027`, subject to assignment. No custom domain, spending, account transfer or provider subscription is approved.
+P0 · Verified locally at `63f6562` · Depends on N01b (`681fa93`). C02 hosting is **Blocked** on O01. The organiser clarified that a new free Google identity should be started. This supersedes the earlier note about an existing email. The selected Pages project name is `casaforum2027`, subject to assignment. No custom domain, spending, account transfer or provider subscription is approved.
 
 - Added `cloudflare/build.py`, `assets.txt`, `404.html`, `_headers`, `_redirects`, `tests/check_pages.py`, build exclusions and README handover instructions. The GitHub Pages source remains intact. The Cloudflare preview uses the same 50 assets, local fonts, bilingual page structure and email-based enquiries. Only the declared public build is packaged. No forms, authentication, analytics, payment service, user database or remote script is active.
 - Passed source regression and JavaScript syntax checks, then built the allowlisted output. Wrangler 4.169.1 on loopback parsed six redirect rules and the headers. HTTP tests passed for 20 content pages, 53 resources, 646 local references, 20 extension redirects, six old sponsor routes, six missing or excluded paths, canonical URLs and preview security headers. A direct local request to Wrangler's reserved configuration path `/_headers` returned a runtime 502. The path is not linked or used by the site. The header rules applied correctly to all tested public resources. Check hosted behaviour separately.
@@ -97,6 +97,10 @@ Record individual administrators, second-factor custody, subscriptions, renewal 
 ### Privacy and operational dependencies
 
 The static build uses local storage for appearance and email links for correspondence. Cloudflare can process request metadata as described in its [privacy notice](https://www.cloudflare.com/privacypolicy/) and [cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). Review the hosting and mailbox arrangements with the responsible organiser. Identify the controller, legal entity, processing locations, recipients, purposes, required fields, retention periods and rights contact. Assess the application of Moroccan Law 09-08 and the [CNDP website requirements](https://www.cndp.ma/conformite-des-sites-web/), [notification procedures](https://www.cndp.ma/procedures-de-notification-process/) and [international transfers](https://www.cndp.ma/transfert-de-donnees-a-letranger/) before collecting participant records. Evaluate any further obligations based on territories served, participant locations and providers. Document required declarations or authorisations, separate marketing consent and deletion procedures. Legal clearance remains unverified.
+
+### C01b — Release archive
+
+P0 · Verified locally · Depends on C01 at `63f656211862b3703ec6bfa9cc73c1d7e60583e3`. The 76 entries in `CASA-Cloudflare-Pages.zip` passed integrity and byte comparisons against the tested build. The archive contains the published files at its root. SHA-256 is `2245ab5b9073d7ac99aa2fef03fdf92a730e397d6d74f261bd936dbc857e566b`. Public GitHub main remains unchanged. No hosted URL has been verified.
 
 ### Next implementation steps
 
