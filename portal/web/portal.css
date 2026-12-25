@@ -1,0 +1,74 @@
+body {font-family:var(--text)}
+#language,#logout {width:auto;min-width:auto;height:auto;border:none;border-radius:0;padding-inline:10px;margin:0}
+#language {border-inline-end:1px solid var(--line)}
+#logout {font:600 1rem var(--ui);text-decoration:underline;text-underline-offset:.25em}
+#sandbox {background:var(--gold);color:var(--forest);font:700 1rem/1.45 var(--ui);text-align:center;padding:7px 4vw}
+main.shell {max-width:1360px;flex:1;padding-block:clamp(26px,4vw,72px);display:grid;align-content:center}
+#status:not(:empty) {border-inline-start:5px solid var(--gold);padding:8px 15px;margin-block-end:22px}
+.ornament {height:clamp(65px,7.3vw,130px);background:var(--chalk) url(/assets/identity/signature.svg) repeat-x center/auto 100%}
+.entrance {display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(36px,6vw,96px);align-items:center}
+.entrance figure {min-height:515px;height:100%;position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 39% 39% 0 0}
+.entrance figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center}
+.eyebrow {font:650 1.04rem/1.5 var(--ui);display:flex;gap:14px;align-items:center}
+.eyebrow:before {content:'';width:35px;height:3px;background:var(--gold)}
+#content h1 {font:650 clamp(2.8rem,5.5vw,5.55rem)/1.08 var(--display);margin-block:18px 24px;max-width:100%;overflow-wrap:anywhere}
+[lang=en] #content h1 {letter-spacing:-.045em}
+#content h2 {font:650 clamp(1.7rem,2.3vw,2.45rem)/1.25 var(--display);margin-block:12px}
+#content p,#content dd,#content a {overflow-wrap:anywhere}
+#content p {max-width:65ch;line-height:1.65}
+.subline {font-size:1.1rem;margin-block:12px 20px}
+#content a {text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.26em;text-decoration-thickness:2px}
+#content form {display:grid;align-content:start;gap:16px;margin-block:18px}
+#content label {font:600 1.1rem/1.55 var(--ui);display:grid;gap:5px;min-width:0}
+#content :is(input,textarea,select) {max-width:100%;width:100%;min-width:0;min-height:48px;padding:10px 14px;font:500 1.05rem/1.45 var(--text);color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 55%,var(--paper));border-radius:0}
+#content textarea {resize:vertical;min-height:105px}
+#content button {font:650 1.08rem/1.4 var(--ui);min-height:49px;padding:11px 20px;display:flex;justify-content:center;align-items:center;gap:12px;border:1px solid var(--ink)}
+#content .primary {background:var(--ink);color:var(--paper)}
+#content .primary:hover {background:var(--gold);color:var(--forest);border-color:var(--gold)}
+#content .switch {display:flex;gap:0;border-block-end:1px solid var(--line);margin-block:16px}
+#content .switch button {flex:1;border:none;border-bottom:3px solid transparent;padding-inline:8px}
+#content .switch [aria-pressed=true] {border-bottom-color:var(--gold)}
+#content .switch [aria-pressed=false] {font-weight:450}
+#content :disabled {cursor:wait;opacity:.65}
+#content section,#content article {min-width:0}
+#content .columns {display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,6vw,90px)}
+#content .row {display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-block:14px}
+#content .block {padding-block:20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#content dl {display:grid;grid-template-columns:minmax(90px,.65fr) minmax(100px,1fr);margin:12px 0}
+#content dt,#content dd {margin:0;padding-block:7px;border-bottom:1px solid var(--line)}
+#content dd {font-weight:700}
+#content details {padding-block:12px;border-block:1px solid var(--line)}
+#content summary {cursor:pointer;font-weight:700}
+#content .small {font-size:1rem}
+#content .notice {padding-inline-start:15px;border-inline-start:4px solid var(--gold)}
+#content .challenge {min-height:1px;max-width:100%}
+@media(max-width:860px){
+ .entrance {grid-template-columns:1fr;gap:28px}
+ .entrance figure {grid-row:1;min-height:clamp(135px,29vw,205px);border-radius:0}
+ .entrance figure img {object-position:75% 50%}
+ #content .columns {grid-template-columns:1fr;gap:12px}
+ .bar,.shell {width:90%}
+ #content h1 {font-size:clamp(2.35rem,8.5vw,4.6rem);margin:12px 0}
+ .controls {gap:3px}
+ .bar {gap:6px}
+ #language,#logout {padding-inline:6px;font-size:.96rem}
+}
+@media(max-width:530px){
+ .bar {min-height:65px}
+ .brand img {width:39px;height:39px}
+ .brand {gap:6px}
+ .wordmark,[lang=en] .wordmark {font-size:13px;line-height:1.15}
+ body:has(#logout:not([hidden])) .wordmark {display:none}
+ .controls #theme {width:36px;height:36px}
+ #content .switch button {font-size:1rem}
+}
+#content .ack {display:flex;align-items:center;gap:10px}
+#content .ack input {width:20px;height:20px;min-height:20px;order:-1;accent-color:var(--forest)}
+header .bar {display:flex;grid-template-rows:none}
+#content summary {display:flex;justify-content:space-between;min-height:40px;padding:4px 0;line-height:1.5}
+#content summary::after {content:'+';font:500 1.6rem/1 Inter,sans-serif}
+#content details[open] summary::after {content:'−'}
+#content summary:hover {color:var(--ink);text-decoration:underline}
+dialog {max-width:min(90vw,500px);background:var(--paper);color:var(--ink);padding:26px;border:1px solid var(--line)}
+dialog::backdrop {background:color-mix(in srgb,var(--forest) 55%,transparent)}
+dialog .row {justify-content:flex-end;margin-bottom:0}
