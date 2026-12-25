@@ -38,14 +38,14 @@ Dark-mode paper is black (#000000), not an additional brand accent. Arabic headi
 | P01 | P0 | Registration, payment verification and lead conversion | A01, approved policy/provider | Blocked on commercial decisions. Server-verified payment, idempotency, audited approvals, no active paid accounts before verification. |
 | U01 | P1 | Branded attendee, sponsor, public and administrator dashboards | A01,P01 | Not started. Test all permitted and denied user journeys, accessible RTL/LTR mobile/desktop. |
 | I01 | P1 | Newsletter/forms/transactional email/analytics/search | O01,D02, approved domain and consent | Not started. Verify delivery, deduplication, withdrawal, unsubscribe, private route indexing, and absence of participant data in analytics. |
-| N01 | P1 | Consolidate sponsorship navigation | F01 | Tested (source checks). Canonical bilingual section and compatibility redirects implemented on foundation branch. Runtime/visual QA pending. |
+| N01 | P1 | Consolidate sponsorship navigation | F01 | Verified in local Chrome on the foundation branch. See N01b below. Hosting checks pending. |
 | Q01 | P0 | QA, privacy and security review | D01,D02,A01,P01,U01,I01,N01 | Not started. Verify provider policies and runtime controls; authorise lawful data handling before launch. |
 | R01 | P0 | Production deployment and handover | Q01, approval | Not started. Deploy only after verified release gate, smoke tests, rollback and operational documentation. |
 
 ## Pending human decisions
 Confirm/recover the dedicated organisational Google identity (preferred address subject to availability), authorised account administrators, official domain and hosting ownership, project/region and approved data handling, payment method, pricing and refund policy, sponsor benefits, and formal policy for revocation/refunds. Keep administration separate from personal projects, require individual permissions and two-factor authentication, and use a password manager. No sensitive values belong in this repository.
 
-## Next action
+## Previous checkpoint
 Create or recover the dedicated forum Google account with organiser-controlled recovery and any required human verification; do not create service accounts under an unrelated identity. N01 source changes are already committed on this non-production branch; perform browser QA before considering release. No production deployment, payment processing or personal data collection has been performed.
 
 ## N01 — Sponsorship consolidation checkpoint
@@ -59,3 +59,15 @@ Priority P1 · Depends on F01 · Status: Tested (source-level), not runtime-veri
 - Source regression test: `python3 tests/check_sponsorship.py` passed against all 22 HTML files and the complete copied local asset tree; canonical links, legacy destinations, sponsor content, unique IDs, and local file/fragment targets validated. `node --check main.js` passed.
 - Browser QA was attempted but the local Chromium executable was unavailable. Desktop/mobile menu interaction, language switching, visual layout, dark mode and actual redirect execution still need runtime checks. Do not merge or release until verified.
 - Exact next actions: complete organisational identity verification (O01), or use a functional browser to test N01 at 390px, 768px and 1440px in both languages, both appearances, all menus and legacy URLs. Then record the evidence and review the branch before production.
+
+## N01b — Browser verification of the consolidated site
+
+P1 · Verified locally · Depends on N01 (`5a47b52`) and F01. Resumed from `8e03dc2` on the independent `casa/platform-foundation` branch. The live GitHub Pages Arabic homepage matched main `654905f` byte for byte during the audit. The existing release remains unchanged.
+
+- Added `tests/browser.cjs`. Serve the source on loopback, open the root using Playwright CLI with Chrome, then run `playwright-cli run-code --filename=tests/browser.cjs` in that same session.
+- Passed `python3 tests/check_sponsorship.py` (22 documents) and `node --check main.js`. Chrome passed 12 sponsorship journeys at 390, 768 and 1440 CSS pixels in Arabic and English, light and dark. Covered single link, menu focus and Escape, sponsor contact, both legacy redirects and changing language at the sponsors section. Also passed 48 supporting page checks including horizontal overflow, track selection across languages and theme reset. No page errors or off-site requests during the run. Visually inspected Arabic mobile and English desktop sponsorship. This scope excludes sending mail and formal accessibility certification.
+- Organiser confirms an existing email. Do not register a duplicate. No purchase authorised. O01 still requires confirmation of the dedicated account and secure access.
+
+## C01 — Cloudflare Pages MVP acceptance criteria
+
+P0 · In progress · Depends on N01b for the local build and O01 for hosting. Preserve site and assets, serve only public files, adapt both privacy notices, redirect legacy sponsor URLs over HTTP, protect preview indexing, send restrictive headers, handle missing routes with a real 404, and repeat browser and HTTP tests in the local Pages runtime. Next, build and validate on loopback. Do not alter main, connect unrelated accounts or enable unapproved data collection.
