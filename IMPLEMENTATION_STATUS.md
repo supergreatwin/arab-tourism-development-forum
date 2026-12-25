@@ -26,7 +26,7 @@ Dark-mode paper is black (#000000), not an additional brand accent. Arabic headi
 - Both Sponsorship and Sponsors navigation entries exist on all 22 pages. Canonical section should be sponsorship in each language, preserving the confirmed-sponsor content and old links.
 - Published attendance page states USD 400/person and a 25% discount for accepted research/working papers. Confirm with organisers before using amounts for actual payment processing. Sponsorship pricing, refund terms, provider and payment verification procedure require confirmation.
 - Amira's distinct repository was reviewed read-only for its separate portal and editorial authentication structure, server functions for invitations, password recovery and subscriptions, and relevant auth patterns. No Amira configurations, secrets, assets or infrastructure were reused or changed.
-- Operational accounts, domain, provider settings, deployment ownership and legal readiness are unverified. Obtain organiser-approved ownership before creating integrations or collecting participant data.
+- Operational accounts, domain, provider settings, deployment ownership and legal readiness are unverified. The available non-CASA-labelled Supabase connections were checked by project name only; no identifiable CASA project was found. No project or database was modified. A dedicated CASA connection must be selected or created under the confirmed forum identity. Obtain organiser-approved ownership before creating integrations or collecting participant data.
 
 ## Prioritised backlog
 | ID | Priority | Milestone | Dependencies | State / acceptance gate |
