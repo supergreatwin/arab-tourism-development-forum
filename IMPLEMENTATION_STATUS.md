@@ -32,8 +32,8 @@ Dark-mode paper is black (#000000), not an additional brand accent. Arabic headi
 | ID | Priority | Milestone | Dependencies | State / acceptance gate |
 | --- | --- | --- | --- | --- |
 | O01 | P0 | Dedicated organisational identity and ownership inventory | Organiser approval, account access/verification | Blocked until approved identity and ownership confirmed. Inventory Google, GitHub, Cloudflare, both Supabase projects, Beehiiv, Tally, Resend, analytics and social accounts; no new duplicate accounts or paid services. |
-| D01 | P0 | Paid Supabase project A | O01 | Not started. Independent Auth/database; approved invitations only, RLS and private administrator operations; test paid/unpaid, cross-user and revoked access. |
-| D02 | P0 | Public Supabase project B | O01 | Not started. Independent Auth/database, protected lead and consent records; no shared credentials or access to A. |
+| D01 | P0 | Paid Supabase project A | O01 | Signups closed. Implement invitation-only access, row-level security and private administration. Test payment status, cross-user isolation and revocation. |
+| D02 | P0 | Public Supabase project B | O01 | Provisioned. Protect lead and consent records. Verify isolated authentication and prevent access to project A. |
 | A01 | P0 | Auth and roles | D01,D02 | Not started. Email/OTP, recovery, rate limiting, appropriate verification, session revocation and least-privilege roles; end-to-end tests. |
 | P01 | P0 | Registration, payment verification and lead conversion | A01, approved policy/provider | Blocked on commercial decisions. Server-verified payment, idempotency, audited approvals, no active paid accounts before verification. |
 | U01 | P1 | Branded attendee, sponsor, public and administrator dashboards | A01,P01 | Not started. Test all permitted and denied user journeys, accessible RTL/LTR mobile/desktop. |
@@ -86,8 +86,8 @@ P0 · Verified locally at `63f6562` · Depends on N01b (`681fa93`). C02 hosting 
 | --- | --- |
 | Google · O01 · Blocked | The organiser selected an existing institutional email for all CASA sign-ins. Separate Gmail signup discontinued. Recovery, two-step protection and organisational continuity pending. No passwords or codes in chat, Git or logs. |
 | GitHub · F01 · Verified | Independent public repository under supergreatwin. Main powers the existing site. The connection reports admin rights. Organisational ownership and team invitations remain pending. |
-| Cloudflare · C02 · Blocked | Dedicated sign-in and project inventory pending. Verify account, billing tier, exact hostname, permissions, rollback and live headers before treating the preview as operational. |
-| Supabase A and B · D01/D02 · Blocked | No clearly named forum project found in available general project listings. No provisioned or altered databases. Confirm separate ownership scopes, region, cost and data decisions before provisioning. Disable self-registration on A and use verified payments plus approval before inviting. B must have its own authentication and permissions. |
+| Cloudflare · C02 · MVP online | Free Pages deployment verified. See C02 for hosting and test details. |
+| Supabase A and B · D01/D02 · In progress | Separate projects created in the designated free organisation. See D01a and D02a for verified settings and remaining tests. |
 | Beehiiv, Tally, Resend · I01 · Blocked | No confirmed CASA publication, workspace or sender domain in reviewed listings. Verify with the organiser. No forms, deliveries, DNS changes or subscriptions started. |
 | Analytics and Search Console · I01 · Not started | Keep analytics off. Verify the final host and consent design before enabling tracking. |
 | Facebook, Instagram, LinkedIn, TikTok, YouTube and X · O01 · Not started | Verify existing pages, rights, public name and administrators. No handles or accounts claimed. |
@@ -122,4 +122,12 @@ The hosted browser suite was split by width after the first session closed. All 
 
 P0 · Verified in the dashboard · The organiser designated the existing Casa project for verified attendees and sponsors. Safari showed one healthy Free organisation project in Ireland with no public tables or views, no recorded migrations and no recorded backups. In Authentication → Sign In / Providers, disabled new user signups and confirmed the save after reloading. Email confirmation remains enabled. Anonymous sign-in and manual linking remain disabled. No invitation or end-to-end authentication was attempted. These controls alone do not verify payments or grant portal access.
 
-Next, create a separate free public visitor project under the same approved sign-in, validate isolation and restrict API grants. Introduce and verify separate migrations and backup procedures before any participant data. Keep the live site disconnected until privacy, identity, recovery, payment and integration tests are complete.
+## D02a — Public visitor project
+
+P0 · Provisioned · Created Casa Public separately from Casa in the same free organisation. Enabled automatic row-level security and disabled automatic API grants in the creation form. The dashboard showed both projects healthy in Ireland. No payment, user import, schema migration or website connection was made. Verify credential recovery before direct database work. Project separation and creation settings still require runtime tests.
+
+Next, check the effective grants, identity settings, consent model and backups. Test migrations, public access restrictions and isolation between the projects before connecting the website or storing participant data.
+
+## C02 verification follow-up
+
+The hosted release check passed for 20 pages, 53 resources, 646 internal references, 20 clean URL redirects, six sponsor redirects, six bilingual 404 checks and the preview headers.
