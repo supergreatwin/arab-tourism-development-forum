@@ -52,7 +52,9 @@ class Page(HTMLParser):
             self.canonical.append(a['href'])
         if tag == 'script' and 'src' in a:
             assert a['src'].split('?')[0] == 'main.js'
-        assert tag not in ['form','iframe','object','embed']
+        assert tag not in ['iframe','object','embed'] and 'formaction' not in a
+        if tag == 'form':
+            assert a.get('id') == 'mail-draft' and a.get('method') == 'dialog' and 'action' not in a
         self.links.extend(a[k] for k in ('src', 'srcset', 'href') if k in a)
 
 
@@ -69,6 +71,7 @@ def verify():
         data = get(route)
         assert data == (DIST / filename).read_bytes(), route
         pages[route] = Page(data)
+        assert ('mail-draft' in pages[route].ids) == route.startswith(('/enquiry', '/newsletter'))
         assert pages[route].canonical == [route], route
         assert b'noindex,nofollow' in data and b'github.io' not in data
         if route.startswith(('/privacy','/cookies')):
@@ -93,11 +96,11 @@ def verify():
     for suffix in ('', '-en'):
         for ending in ('', '/', '.html'):
             get('/sponsors'+suffix+ending, 301, '/sponsorship'+suffix+'#sponsors')
-    for path in ('/missing/page','/admin','/portal','/README.md','/IMPLEMENTATION_STATUS.md','/tests/browser.cjs'):
+    for path in ('/missing/page','/admin','/portal/api/paid/read','/README.md','/IMPLEMENTATION_STATUS.md','/tests/browser.cjs'):
         page = get(path, 404)
         assert b'Page not found' in page and 'الصفحة غير موجودة'.encode() in page
     print(f'PASS {len(pages)} pages, {len(assets)} resources, {links} local references, '
-          '20 clean URL redirects, 6 sponsor redirects, 6 bilingual 404s and preview headers')
+          f'{len(pages)} clean URL redirects, 6 sponsor redirects, 6 bilingual 404s and preview headers')
 
 
 if __name__ == '__main__':

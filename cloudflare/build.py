@@ -11,7 +11,7 @@ ROOT = HERE.parent
 DIST = ROOT / 'dist'
 PAGES = ['index', 'en'] + [name + suffix for name in (
     'forum', 'speakers', 'participation', 'requirements', 'subscription',
-    'sponsorship', 'privacy', 'cookies', 'legal') for suffix in ('', '-en')]
+    'sponsorship', 'newsletter', 'enquiry', 'portal', 'privacy', 'cookies', 'legal') for suffix in ('', '-en')]
 THEME = """
     try { if (localStorage.getItem('forum-appearance') === 'dark') document.documentElement.classList.add('dark'); } catch {}
   """
@@ -50,7 +50,14 @@ def render(name):
     source = re.sub(r'href="([a-z-]+)\.html(?=["#?])', lambda m: 'href="' + route(m[1]), source)
     source = source.replace('  <title>', f'  <link rel="canonical" href="{route(name)}">\n'
                             '  <meta name="robots" content="noindex,nofollow">\n  <title>')
-    if any(s in source for s in ['github.io', 'GitHub Pages', '<form', '<iframe']):
+    forms = re.findall(r'<form\b[^>]*>', source, re.I)
+    expected = name.split('-')[0]
+    if expected in ('newsletter', 'enquiry'):
+        if forms != [f'<form id="mail-draft" data-mode="{expected}" method="dialog" autocomplete="off" hidden>']:
+            raise ValueError('Unexpected draft form on ' + name)
+    elif forms:
+        raise ValueError('Unexpected form on ' + name)
+    if any(s in source for s in ['github.io', 'GitHub Pages', '<iframe', 'formaction=']):
         raise ValueError('Review the MVP scope on ' + name)
     return source
 

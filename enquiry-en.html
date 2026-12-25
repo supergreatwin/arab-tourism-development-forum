@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F1F0EB">
+  <meta name="description" content="Prepare a general, participation or sponsorship enquiry for the forum secretariat.">
+  <title>Enquiry form | Arab Tourism Development Forum | Casablanca 2027</title>
+  <link rel="canonical" href="https://supergreatwin.github.io/arab-tourism-development-forum/enquiry-en.html">
+  <link rel="alternate" hreflang="ar" href="enquiry.html">
+  <link rel="alternate" hreflang="en" href="enquiry-en.html">
+  <link rel="icon" type="image/png" href="assets/emblem.png">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try { if (localStorage.getItem('forum-appearance') === 'dark') document.documentElement.classList.add('dark'); } catch {}
+  </script>
+  <link rel="preload" href="assets/identity/signature.svg" as="image">
+  <link rel="stylesheet" href="styles.css?v=20261225b">
+  <script src="main.js?v=20261225b" defer></script>
+</head>
+<body id="home" class="page-enquiry">
+  <div class="arrival" aria-hidden="true"><div class="arrival-strip"></div></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="en.html" aria-label="Arab Tourism Development Forum — Home">
+        <img src="assets/emblem.png" alt="" width="44" height="44">
+        <span class="wordmark"><span>Arab Tourism</span> <span>Development Forum</span></span>
+      </a>
+      <nav class="nav" aria-label="Main sections">
+        <a class="nav-home" href="en.html">Home</a>
+        <a class="nav-forum" href="forum-en.html">About</a>
+        <a class="nav-speakers" href="speakers-en.html">Speakers</a>
+        <a class="nav-participation" href="participation-en.html">Participation</a>
+        <a class="nav-sponsorship" href="sponsorship-en.html">Sponsorship</a>
+      </nav>
+      <div class="controls">
+        <a id="language" lang="ar" hreflang="ar" href="enquiry.html"><span class="full">العربية</span><span class="short" aria-label="العربية">عربي</span></a>
+        <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="icon mode" aria-hidden="true"></span></button>
+        <button id="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="icon menu" aria-hidden="true"></span></button>
+      </div>
+      <nav id="menu" aria-label="More links" hidden>
+        <a class="nav-newsletter" href="newsletter-en.html">Newsletter<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-enquiry" href="enquiry-en.html" aria-current="page">Enquiry form<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-portal" href="portal-en.html">Forum portal<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-subscription" href="subscription-en.html">Subscription fees<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-requirements" href="requirements-en.html">Requirements<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-programme" href="forum-en.html#programme">Forum themes<span class="icon diagonal" aria-hidden="true"></span></a>
+        <a class="nav-casablanca" href="forum-en.html#casablanca">Casablanca<span class="icon diagonal" aria-hidden="true"></span></a>
+        <div class="policies">
+        <a href="legal-en.html">Legal</a>
+        <a href="cookies-en.html">Cookies</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell dispatch" tabindex="-1">
+      <section id="ask">
+        <p class="dispatch-label">Forum secretariat · Casablanca</p>
+        <h1>Enquiry form</h1>
+        <p>Choose a topic and tell us what you’d like to know. For sponsorship, include your organisation’s name and area of work.</p>
+        <p><a class="inline" href="mailto:wilibrahem@arado.org"><bdi dir="ltr">wilibrahem@arado.org</bdi></a></p>
+        <img class="dispatch-photo" src="assets/corniche.jpg" alt="Casablanca’s Atlantic coast" width="1659" height="948">
+      </section>
+      <section class="dispatch-form" id="message">
+        <h2>Contact the secretariat</h2>
+        <form id="mail-draft" data-mode="enquiry" method="dialog" autocomplete="off" hidden>
+          <label>Topic<select name="topic"><option id="general" value="general">General enquiry</option><option id="participation" value="participation">Participation</option><option id="sponsorship" value="sponsorship">Sponsorship</option></select></label>
+          <label>Name<input name="person" autocomplete="name" dir="auto" maxlength="90" required></label>
+          <label>Organisation (optional)<input name="org" autocomplete="organization" dir="auto" maxlength="100"></label>
+          <label>Email address<input name="email" dir="ltr" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Message<textarea name="message" rows="4" maxlength="700" dir="auto" required></textarea></label>
+          <small>Leave out card numbers and private payment information.</small>
+          <p class="notice">Review your draft here, then send it from your email app. This site does not store your entries. <a class="inline" href="privacy-en.html#email">Privacy</a></p>
+          <button type="submit" class="action">Review draft<span class="icon forward" aria-hidden="true"></span></button>
+        </form>
+        <div id="draft-review" hidden>
+          <h2 tabindex="-1">Review draft</h2>
+          <p>To <bdi dir="ltr">wilibrahem@arado.org</bdi></p>
+          <div id="letter" dir="auto"></div>
+          <p class="notice" id="send-note">Your message has not been sent. Open your email app and press Send, or copy the draft into your email.</p>
+          <div class="draft-actions"><a id="compose" class="action">Open email app</a><button id="copy-letter" type="button">Copy draft</button><button id="edit-letter" type="button">Edit</button></div>
+          <p id="draft-status" role="status"></p>
+        </div>
+        <noscript>Email the secretariat directly at <a class="inline" href="mailto:wilibrahem@arado.org"><bdi dir="ltr">wilibrahem@arado.org</bdi></a></noscript>
+      </section>
+  </main>
+  <div class="band" aria-hidden="true"></div>
+  <footer id="contact">
+    <div class="shell foot">
+      <img src="assets/institutions.png" width="894" height="218" alt="Arab Administrative Development Organization, Casablanca-Settat Chamber of Commerce, Industry and Services, Arab Tourism Organization">
+      <div class="footer-copy">
+        <strong>Arab Tourism Development Forum</strong>
+        <a href="mailto:wilibrahem@arado.org">Forum secretariat · <bdi dir="ltr">wilibrahem@arado.org</bdi></a>
+      </div>
+      <a class="back" href="#home">Back to top<span class="icon up" aria-hidden="true"></span></a>
+    </div>
+    <nav class="policies shell" aria-label="Legal and privacy">
+        <a href="legal-en.html">Legal</a>
+        <a href="cookies-en.html">Cookies</a>
+        <a href="privacy-en.html">Privacy Policy</a>
+    </nav>
+  </footer>
+</body>
+</html>

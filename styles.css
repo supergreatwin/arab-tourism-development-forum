@@ -589,3 +589,55 @@ html.switching .hero::after {transition:opacity .52s ease}
  .arrival {display:none}
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
 }
+
+/* Public newsletter, visitor correspondence and portal access guide */
+#menu {max-height:calc(100dvh - var(--bar) - 6px);overflow-y:auto;overscroll-behavior:contain}
+.quick {display:flex;align-items:center;justify-content:flex-start;gap:0;width:fit-content;max-width:100%;margin-top:clamp(12px,1.6vw,26px);background:color-mix(in srgb,var(--paper) 92%,transparent);color:var(--ink);font:700 clamp(17px,1.4vw,23px)/1.2 var(--ui)}
+html[lang=en] .quick {font:600 clamp(13px,1.1vw,19px)/1.25 var(--ui)}
+.quick a {padding:.7em .95em;min-height:44px;display:flex;align-items:center;text-align:center}
+.quick a+a {border-inline-start:1px solid var(--line)}
+.quick a:hover,.draft-actions button:hover {text-decoration:underline;text-underline-offset:4px}
+.dispatch {display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:clamp(32px,6vw,106px);max-width:1340px;padding-block:clamp(35px,5vw,92px);flex:1}
+.dispatch section {min-width:0}
+.dispatch .dispatch-label {display:flex;gap:12px;align-items:center;font:650 1.08rem/1.4 var(--ui);margin:0 0 14px}
+.dispatch-label:before {content:'';width:32px;height:3px;background:var(--gold)}
+.dispatch h1 {font:700 clamp(3.2rem,5.7vw,6.5rem)/1.1 var(--display);margin:0 0 22px}
+.dispatch h2 {font:650 clamp(2rem,2.5vw,3.1rem)/1.16 var(--display);margin:0 0 16px}
+[lang=en] .dispatch h1 {font-size:clamp(2.6rem,4.9vw,5rem);letter-spacing:-.046em}
+[lang=en] .dispatch h2 {font-size:clamp(1.75rem,2.3vw,2.5rem);letter-spacing:-.02em}
+.dispatch p {font:470 1.34rem/1.65 var(--text);margin-block:12px}
+[lang=en] .dispatch p {font-size:1.1rem;line-height:1.6}
+.dispatch-photo {margin:26px 0;width:100%;aspect-ratio:2.22;object-fit:cover}
+.dispatch-form,.portal-guide {border-top:3px solid var(--gold);padding-block-start:22px}
+.dispatch h2:not(:first-child) {margin-top:22px}
+.portal-guide h2:not(:first-child),.bulletin p+h2 {border-top:1px solid var(--line);padding-top:24px}
+.dispatch form {display:grid;gap:15px;margin-top:19px}
+.dispatch label {display:grid;gap:5px;font:650 1.2rem/1.45 var(--ui);min-width:0}
+[lang=en] .dispatch label {font-size:1.01rem}
+.dispatch :is(input,select,textarea) {width:100%;min-width:0;max-width:100%;border:1px solid color-mix(in srgb,var(--ink) 56%,var(--paper));border-radius:0;min-height:46px;padding:9px 12px;background:var(--paper);color:var(--ink);font:450 1.075rem/1.5 var(--text)}
+.dispatch textarea {resize:vertical}
+.dispatch label.agree {display:flex;align-items:flex-start;gap:12px;font-weight:500}
+.dispatch label.agree input {flex:none;min-height:0;width:20px;height:20px;margin:3px 0;accent-color:var(--forest)}
+.dispatch .action {display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:10px 21px;font:650 1.17rem/1.4 var(--ui);background:var(--ink);color:var(--paper)}
+[lang=en] .dispatch .action {font-size:1.05rem}
+.dispatch .action:hover {background:var(--gold);color:var(--forest)}
+.dispatch .notice,.dispatch small,[lang=en] .dispatch .notice {font-size:1rem;margin:0;line-height:1.6}
+.dispatch .inline {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+#draft-review {scroll-margin-top:15px}
+#letter {white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;border-block:1px solid var(--line);padding:18px 0;margin:16px 0;font-family:var(--text)}
+.draft-actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px}
+.draft-actions button {min-height:44px;font-weight:650}
+@media(max-width:840px){
+ .dispatch {grid-template-columns:1fr;max-width:660px;gap:28px}
+ .page-newsletter .dispatch-form {grid-row:auto}
+ .page-enquiry .dispatch-photo {display:none}
+ .dispatch h1,[lang=en] .dispatch h1 {font-size:clamp(2.5rem,8vw,4.5rem)}
+}
+@media(max-width:680px) {
+ .quick {margin-inline:auto;justify-content:center}
+ html[lang] .quick a {padding-inline:.68em}
+ html[lang=ar] .quick {font-size:clamp(15px,4.5vw,18px)}
+ html[lang=en] .quick {font-size:clamp(12px,3.45vw,15px)}
+}
+.jump-updates {display:none}
+@media(max-width:840px){.jump-updates {display:inline-block;font-weight:650}}

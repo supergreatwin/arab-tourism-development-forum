@@ -151,3 +151,103 @@ if (viewer) {
   document.addEventListener('toggle', syncSection, true);
   syncSection();
 }
+
+// Local drafts only. The visitor chooses whether to open an email app and send.
+const draftForm = document.getElementById('mail-draft');
+if (draftForm) {
+  const form = draftForm;
+  const ar = root.lang === 'ar';
+  const text = (arabic, english) => ar ? arabic : english;
+  const newsletter = form.dataset.mode === 'newsletter';
+  const fields = form.elements;
+  const topic = fields.namedItem('topic');
+  const consent = fields.namedItem('consent');
+  const review = document.getElementById('draft-review');
+  const letter = document.getElementById('letter');
+  const compose = document.getElementById('compose');
+  const feedback = document.getElementById('draft-status');
+  const recipient = 'wilibrahem@arado.org';
+  const subjectLine = text('الملتقى العربي للتنمية السياحية ٢٠٢٧','Casablanca Tourism Forum 2027');
+  const value = name => fields.namedItem(name).value.trim();
+  function chooseTopic() {
+    if (!newsletter) return;
+    const optOut = topic.value === 'unsubscribe';
+    consent.closest('label').hidden = optOut;
+    consent.disabled = optOut;
+    consent.checked = false;
+  }
+  function preselect() {
+    if (newsletter) return;
+    const code = location.hash.slice(1);
+    if (['general','participation','sponsorship'].includes(code)) {
+      topic.value = code;
+      language.href = target + '#' + code;
+    }
+  }
+  topic.addEventListener('change', chooseTopic);
+  window.addEventListener('hashchange', preselect);
+  form.addEventListener('input', event => event.target.setCustomValidity(''));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!newsletter) {
+      for (const key of ['person', 'message']) {
+        if (!value(key)) {
+          const input = fields.namedItem(key);
+          input.setCustomValidity(text('يرجى إدخال نص.','Please enter some text.'));
+          input.reportValidity();
+          return;
+        }
+      }
+    }
+    const request = topic.selectedOptions[0].textContent;
+    const subject = subjectLine + ' — ' + (newsletter ? text('النشرة · ','Newsletter · ') : '') + request;
+    const body = [text('إلى سكرتارية الملتقى،','Dear forum secretariat,'), ''];
+    if (newsletter) {
+      body.push(topic.value === 'subscribe' ?
+        text('أرغب في الاشتراك في نشرة الملتقى وتلقّيها على البريد المبيّن أدناه.','Please subscribe me to the forum newsletter at the address below.') :
+        text('يرجى إلغاء اشتراكي في النشرة وإزالة عنواني من القائمة البريدية.','Please unsubscribe me and remove this address from the newsletter list.'));
+      body.push(text('البريد الإلكتروني','Email') + ' — ' + value('email'));
+    } else {
+      body.push(value('message'), '', value('person'));
+      if (value('org')) body.push(value('org'));
+      body.push(value('email'));
+    }
+    const content = body.join('\r\n');
+    letter.textContent = subject + '\n\n' + content;
+    const url = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(content);
+    const tooLong = url.length > 1900;
+    compose.hidden = tooLong;
+    if (!tooLong) compose.href = url;
+    else compose.removeAttribute('href');
+    document.getElementById('send-note').textContent = tooLong ?
+      text('لم تُرسل الرسالة. انسخ المسودة كاملة إلى بريدك وأرسلها إلى العنوان أعلاه.','Your draft is long. Copy it into your mail app and send it to the address above. Nothing has been sent.') :
+      text('لم تُرسل الرسالة بعد. افتح تطبيق البريد واضغط على إرسال، أو انسخ المسودة إلى بريدك.','Your message has not been sent. Open your email app and press Send, or copy the draft into your email.');
+    form.hidden = true;
+    review.hidden = false;
+    review.querySelector('h2').focus();
+    review.scrollIntoView({block:'start'});
+  });
+  document.getElementById('edit-letter').addEventListener('click', () => {
+    review.hidden = true;
+    compose.removeAttribute('href');
+    feedback.textContent = letter.textContent = '';
+    form.hidden = false;
+    topic.focus();
+  });
+  document.getElementById('copy-letter').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(letter.textContent);
+      feedback.textContent = text('تم نسخ المسودة.','Draft copied.');
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(letter);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = text('تم تحديد المسودة. استخدم أمر النسخ.','Draft selected. Use your device’s Copy command.');
+    }
+  });
+  form.hidden = false;
+  preselect();
+  chooseTopic();
+}
